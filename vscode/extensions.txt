@@ -3,3 +3,4 @@ ms-python.vscode-pylance
 ms-toolsai.jupyter
 charliermarsh.ruff
 ms-vscode-remote.remote-ssh
+anthropic.claude-code

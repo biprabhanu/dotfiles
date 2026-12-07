@@ -13,6 +13,7 @@
   "files.trimTrailingWhitespace": true,
   "files.insertFinalNewline": true,
   "workbench.startupEditor": "none",
+  "chat.disableAIFeatures": true,         // hide built-in Copilot; Claude Code is my assistant
 
   // ---------- Performance on 8 GB: don't watch/search heavy folders ----------
   "files.watcherExclude": {
