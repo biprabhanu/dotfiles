@@ -1,0 +1,18 @@
+# =====================================================================
+# ~/.zprofile — login shell: environment variables & PATH
+# Runs once per terminal window. Keep it small and fast.
+# =====================================================================
+
+# Homebrew: sets PATH, MANPATH, HOMEBREW_PREFIX, etc.
+eval "$(/opt/homebrew/bin/brew shellenv zsh)"
+
+# PATH order = search order. First match wins.
+#   1. ~/.local/bin  -> your own scripts + tools installed by uv (Stage 5)
+#   2. Homebrew      -> newer tools win over old macOS copies (/usr/bin/jq, git)
+#   3. everything else macOS already had
+typeset -U path          # zsh: drop duplicate entries automatically
+path=("$HOME/.local/bin" /opt/homebrew/bin /opt/homebrew/sbin $path)
+export PATH
+
+export EDITOR="nano"     # simple terminal editor for now; VS Code in Stage 6
+export LANG="en_US.UTF-8"

@@ -1,0 +1,29 @@
+# =====================================================================
+# Ghostty config — ~/.config/ghostty/config.ghostty
+# Reload after editing: Cmd+Shift+,     All options: man 5 ghostty
+# Anything not set here uses Ghostty's (good) defaults.
+# =====================================================================
+
+# ---------- Look ------------------------------------------------------
+font-size = 14
+window-padding-x = 10
+window-padding-y = 8
+cursor-style = bar
+mouse-hide-while-typing = true
+
+# ---------- Behaviour -------------------------------------------------
+# Reopen your windows/tabs/splits after quitting or restarting the Mac
+window-save-state = always
+
+# Left Option key acts as "Alt" for shell shortcuts:
+#   Alt+C (fzf: jump to folder), Alt+B / Alt+F (move back/forward one word)
+# Right Option still types special characters.
+macos-option-as-alt = left
+
+# ---------- Memory (8 GB Mac) ----------------------------------------
+# Max scrollback history per terminal. Default in 1.4 is ~50 MB.
+# 20 MB is still hundreds of thousands of lines of training logs.
+scrollback-limit-bytes = 20000000
+
+# ---------- Theme ----------
+theme = Arthur

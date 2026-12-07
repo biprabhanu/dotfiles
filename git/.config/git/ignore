@@ -1,0 +1,16 @@
+# Global ignore — applies to EVERY repo on this Mac
+# macOS junk
+.DS_Store
+._*
+# Secrets — never commit these by accident
+.env
+.env.*
+!.env.example
+*.pem
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.ipynb_checkpoints/
+# Node
+node_modules/

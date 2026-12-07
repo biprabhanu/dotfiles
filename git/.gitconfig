@@ -1,0 +1,49 @@
+# =====================================================================
+# ~/.gitconfig — global Git settings
+# Identity email + commit signing are added in Stage 4c.
+# =====================================================================
+[user]
+    name = Bipra Bhanu Mohanty
+	email = biprabhanumohanty977851@gmail.com
+	signingkey = /Users/biprabhanumohanty/.ssh/id_ed25519.pub
+
+[init]
+    defaultBranch = main          # new repos start on "main" (GitHub's default)
+
+[core]
+    editor = nano                 # commit-message editor; VS Code in Stage 6
+    autocrlf = input              # keep Unix line endings (LF) in repos
+
+[pull]
+    rebase = true                 # put your local commits on top of the remote's
+[rebase]
+    autoStash = true              # temporarily save uncommitted changes during pull
+
+[push]
+    autoSetupRemote = true        # first "git push" on a new branch just works
+
+[fetch]
+    prune = true                  # forget remote branches that were deleted
+
+[diff]
+    algorithm = histogram         # clearer diffs for code
+    colorMoved = default          # moved lines shown in a different color
+[merge]
+    conflictStyle = zdiff3        # conflicts also show the original version
+
+[help]
+    autocorrect = prompt          # "git stauts" -> asks "did you mean status?"
+
+[alias]
+    st = status -sb               # short status with branch
+    lg = log --oneline --graph --decorate -20
+    last = log -1 --stat          # last commit + changed files
+    unstage = restore --staged    # undo "git add" for a file
+[gpg]
+	format = ssh
+[commit]
+	gpgsign = true
+[tag]
+	gpgsign = true
+[gpg "ssh"]
+	allowedSignersFile = /Users/biprabhanumohanty/.config/git/allowed_signers
