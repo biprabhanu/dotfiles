@@ -1,0 +1,47 @@
+#!/usr/bin/env bash
+# =====================================================================
+# mlproj — create a new ML / research project with a standard layout
+# Usage:  mlproj <project-name>      (created inside the current folder)
+# =====================================================================
+set -euo pipefail   # stop on the first error
+
+# ---- 1. Check the argument -----------------------------------------
+if [ $# -ne 1 ]; then
+  echo "Usage: mlproj <project-name>"
+  exit 1
+fi
+name="$1"
+if [ -e "$name" ]; then
+  echo "Error: '$name' already exists here."
+  exit 1
+fi
+
+# ---- 2. Python project (src/ layout, pyproject.toml, git repo) -------
+uv init --package "$name"
+cd "$name"
+
+# ---- 3. Standard research folders ------------------------------------
+mkdir -p data/raw data/processed notebooks configs results scripts tests
+touch data/raw/.gitkeep data/processed/.gitkeep results/.gitkeep
+
+# ---- 4. Never commit data, outputs or model weights ------------------
+cat >> .gitignore << 'IGNORE'
+
+# --- Data and outputs: large / regenerable -> never commit ---
+data/**/*
+!data/**/
+!data/**/.gitkeep
+results/*
+!results/.gitkeep
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+wandb/
+IGNORE
+
+# ---- 5. Development tools (pinned in uv.lock) ------------------------
+uv add --dev ruff pytest ipykernel
+
+echo ""
+echo "✓ Created '$name'. Next:  cd $name && code ."
