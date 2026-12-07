@@ -1,0 +1,4 @@
+# uv global settings — ~/.config/uv/uv.toml
+# Only ever use Python versions that uv installed and manages.
+# (Never silently fall back to macOS's /usr/bin/python3 3.9.)
+python-preference = "only-managed"

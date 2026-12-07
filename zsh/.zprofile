@@ -16,3 +16,7 @@ export PATH
 
 export EDITOR="nano"     # simple terminal editor for now; VS Code in Stage 6
 export LANG="en_US.UTF-8"
+
+# Python safety: pip refuses to install unless a virtual environment is active.
+# Prevents accidentally polluting a global Python. Use uv instead.
+export PIP_REQUIRE_VIRTUALENV=true
