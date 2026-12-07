@@ -14,7 +14,7 @@ typeset -U path          # zsh: drop duplicate entries automatically
 path=("$HOME/.local/bin" /opt/homebrew/bin /opt/homebrew/sbin $path)
 export PATH
 
-export EDITOR="nano"     # simple terminal editor for now; VS Code in Stage 6
+export EDITOR="code --wait"   # VS Code; --wait = block until the tab is closed
 export LANG="en_US.UTF-8"
 
 # Python safety: pip refuses to install unless a virtual environment is active.

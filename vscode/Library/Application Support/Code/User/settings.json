@@ -1,0 +1,45 @@
+{
+  // =================================================================
+  // VS Code user settings — managed in ~/dotfiles/vscode
+  // =================================================================
+
+  // ---------- Editor ----------
+  "editor.fontSize": 14,
+  "editor.formatOnSave": true,            // auto-format when you save
+  "editor.rulers": [88],                  // line-length guide (Python/Ruff default)
+  "editor.minimap.enabled": false,        // more space, slightly less RAM
+  "editor.stickyScroll.enabled": true,    // keep function name visible while scrolling
+  "files.autoSave": "onFocusChange",      // save when you switch window/tab
+  "files.trimTrailingWhitespace": true,
+  "files.insertFinalNewline": true,
+  "workbench.startupEditor": "none",
+
+  // ---------- Performance on 8 GB: don't watch/search heavy folders ----------
+  "files.watcherExclude": {
+    "**/.venv/**": true,
+    "**/node_modules/**": true,
+    "**/data/**": true,
+    "**/build/**": true
+  },
+  "search.exclude": {
+    "**/.venv": true,
+    "**/data": true,
+    "**/build": true
+  },
+
+  // ---------- Privacy ----------
+  "telemetry.telemetryLevel": "off",
+  "workbench.enableExperiments": false,
+
+  // ---------- Terminal ----------
+  "terminal.integrated.defaultProfile.osx": "zsh",
+
+  // ---------- Python ----------
+  "[python]": {
+    "editor.defaultFormatter": "charliermarsh.ruff",
+    "editor.codeActionsOnSave": {
+      "source.organizeImports": "explicit"
+    }
+  },
+  "python.analysis.typeCheckingMode": "basic"   // catches type mistakes early
+}

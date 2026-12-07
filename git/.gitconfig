@@ -11,7 +11,7 @@
     defaultBranch = main          # new repos start on "main" (GitHub's default)
 
 [core]
-    editor = nano                 # commit-message editor; VS Code in Stage 6
+	editor = code --wait
     autocrlf = input              # keep Unix line endings (LF) in repos
 
 [pull]
