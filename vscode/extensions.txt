@@ -4,3 +4,4 @@ ms-toolsai.jupyter
 charliermarsh.ruff
 ms-vscode-remote.remote-ssh
 anthropic.claude-code
+google.colab
