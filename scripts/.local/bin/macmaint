@@ -1,0 +1,36 @@
+#!/usr/bin/env bash
+# =====================================================================
+# macmaint — monthly maintenance for this Mac
+# Safe: updates tools and clears caches. Never touches personal files.
+# Usage: macmaint
+# =====================================================================
+set -uo pipefail     # no "-e": one failing step should not stop the rest
+
+section() { printf "\n==== %s ====\n" "$1"; }
+
+section "1. Homebrew: update, upgrade, remove old versions"
+brew update
+brew upgrade
+brew cleanup --prune=30          # delete downloads/old versions older than 30 days
+brew doctor || true              # health check; warnings are shown, not fatal
+
+section "2. Python (uv): remove cached packages no project uses"
+uv cache prune
+
+section "3. Brewfile: record what is installed now"
+brew bundle dump --file="$HOME/dotfiles/Brewfile" --force
+
+section "4. Disk space"
+df -h /System/Volumes/Data | tail -1
+echo "Largest folders in ~/dev:"
+du -sh "$HOME"/dev/*/* 2>/dev/null | sort -h | tail -5
+
+section "5. macOS updates available (install from System Settings)"
+softwareupdate --list 2>&1 | tail -n +3
+
+section "6. Dotfiles: uncommitted changes?"
+git -C "$HOME/dotfiles" status --short
+
+echo ""
+echo "Done. If section 6 listed changes, save them:"
+echo "  cd ~/dotfiles && git add -A && git commit -m 'Monthly update' && git push"
